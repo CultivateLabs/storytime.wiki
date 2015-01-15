@@ -1,5 +1,5 @@
 Documentation Sections:
-* [Managing Content through Storytime](https://github.com/ushmm/ewp/wiki/Managing-Content-through-Storytime)
+* [Managing Content Through Storytime](https://github.com/FlyoverWorks/storytime/wiki/Managing-Content-Through-Storytime)
   * [Blog Posts](https://github.com/flyoverworks/storytime/wiki/Managing-Content-through-Storytime#blog-posts)
   * [Pages](https://github.com/flyoverworks/storytime/wiki/Managing-Content-through-Storytime#pages)
   * [Text Snippets](https://github.com/flyoverworks/storytime/wiki/Managing-Content-through-Storytime#text-snippets)

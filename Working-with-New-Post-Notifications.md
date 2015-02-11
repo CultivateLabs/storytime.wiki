@@ -57,7 +57,7 @@ _lib/storytime_posts/subscriptions.rb_
 module StorytimePosts
   module Subscriptions
     def self.check_posts_and_send_notifications
-      posts = Storytime::Post.published.with_notifications.where(notifications_sent_at: nil)
+      posts = Storytime::Post.published.notification_delivery_pending
 
       return if posts.blank?
 

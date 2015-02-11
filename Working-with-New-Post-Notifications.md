@@ -57,19 +57,12 @@ _lib/storytime_posts/subscriptions.rb_
 module StorytimePosts
   module Subscriptions
     def self.check_posts_and_send_notifications
-      posts = Storytime::Post.published.notification_delivery_pending
+      post_ids = Storytime::Post.published.notification_delivery_pending.pluck(:id)
 
-      return if posts.blank?
+      return if post_ids.empty?
 
-      subscribers = Storytime::Subscription.active
-
-      posts.each do |post|
-        subscribers.each do |sub|
-          mail = Storytime::SubscriptionMailer.new_post_email(post, sub)
-          mail.deliver
-        end
-
-        post.update_attributes(notifications_sent_at: Time.now)
+      post_ids.each do |post_id|
+        Storytime::PostNotifier.send_notifications_for(post_id)
       end
     end
   end

@@ -4,6 +4,7 @@ At a high level, these are the steps to upgrade to version 2.0:
 * run `rake storytime:install:migrations`
 * Add `include Storytime::CustomPostType` to any custom post type models in your app
 * run `rake db:migrate`
+* update text snippet helper
 * move custom view templates into a folder for your site
 * set the custom domain where you will access your site
 * include the storytime navigation partial in your app's layout
@@ -17,6 +18,9 @@ First, if you plan to add multiple sites with different subdomains, you may want
 We have also moved several settings that used to live in your config file onto the Site model. The most important is the custom_domain attribte. You will need to specify the host where you'll access the site so Storytime can find it based on the request. If your site will live at www.example.com, that's what you should enter in the custom_domain field in your site settings.
 
 If you have trouble accessing Storytime after upgrading, you may need to go into the console and manually add the host to your site.
+
+## Text snippets
+The helper method to render a text snippet has changed from `Storytime.snippet("snippet_name")` to `storytime_snippet("snippet_name")`. Please update this in your views.
 
 ## Custom Post Types
 When you upgrade, you will need to install the new Storytime migrations by running `rake storytime:install:migrations`. If you have any custom post types in your app, you need to add the following concern to those models **before running `rake db:migrate`**

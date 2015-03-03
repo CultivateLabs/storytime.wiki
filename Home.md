@@ -1,4 +1,5 @@
 Documentation Sections:
+* [Upgrading to Version 2.0](https://github.com/FlyoverWorks/storytime/wiki/Upgrading-to-V2)
 * [Managing Content Through Storytime](https://github.com/FlyoverWorks/storytime/wiki/Managing-Content-Through-Storytime)
   * [Blog Posts](https://github.com/flyoverworks/storytime/wiki/Managing-Content-through-Storytime#blog-posts)
   * [Pages](https://github.com/flyoverworks/storytime/wiki/Managing-Content-through-Storytime#pages)

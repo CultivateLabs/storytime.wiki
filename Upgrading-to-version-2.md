@@ -18,17 +18,17 @@ In version 2, we have added the concept of Blogs, which are the parent pages tha
 ## Storytime Menu
 Storytime now has a menu that you can add inside your host app layout to access the CMS from your site. It makes it easy to manage content in context. To add the menu, you need to include the storytime styles, javascripts, and navigation partial:
 
-// in application.css
+in application.css
 ```
 @import 'storytime/application';
 ```
 
-// in application.js
+in application.js
 ```
 //= require storytime/application
 ```
 
-// in your layout file
+in your layout file
 ```
 <%= render 'storytime/application/storytime/navigation', storytime_button_classes: "dark rounded" %>
 ```

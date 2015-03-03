@@ -6,6 +6,8 @@ First, if you plan to add multiple sites with different subdomains, you may want
 
 We have also moved several settings that used to live in your config file onto the Site model. The most important is the custom_domain attribte. You will need to specify the host where you'll access the site so Storytime can find it based on the request. If your site will live at www.example.com, that's what you should enter in the custom_domain field in your site settings.
 
+If you have trouble accessing Storytime after upgrading, you may need to go into the console and manually add the host to your site.
+
 ## Custom Post Types
 When you upgrade, you will need to install the new Storytime migrations by running `rake storytime:install:migrations`. If you have any custom post types in your app, you need to add the following concern to those models **before running `rake db:migrate`**
 
@@ -14,6 +16,9 @@ include Storytime::CustomPostType
 ```
 
 In version 2, we have added the concept of Blogs, which are the parent pages that Posts belong to. Instead of marking posts as included in primary feed, you can now add any post type to any blog. This logic lives in the CustomPostType concern and must be present before migrating the database so we can transfer your existing posts to a Blog.
+
+## Custom Templates
+You can still override templates for pages and posts. However, you will need to place those templates in a folder corresponding to your site's title (parameterized, so FlyoverWorks Homepage becomes flyoverworks-homepage) in your views/storytime directory.
 
 ## Storytime Menu
 Storytime now has a menu that you can add inside your host app layout to access the CMS from your site. It makes it easy to manage content in context. To add the menu, you need to include the storytime styles, javascripts, and navigation partial:

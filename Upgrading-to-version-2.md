@@ -6,6 +6,7 @@ At a high level, these are the steps to upgrade to version 2.0:
 * run `rake db:migrate`
 * move custom view templates into a folder for your site
 * set the custom domain where you will access your site
+* include the storytime navigation partial in your app's layout
 
 ## Multi-site
 The biggest change in version 2.0 (aside from the brand new interface) is that we now support multiple sites per Storytime installation. Because of this, there are a few gotchas to keep in mind when upgrading.

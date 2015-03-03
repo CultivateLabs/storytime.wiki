@@ -1,0 +1,36 @@
+# Multi-site
+The biggest change in version 2.0 (aside from the brand new interface) is that we now support multiple sites per Storytime installation. Because of this, there are a few gotchas to keep in mind when upgrading.
+
+## Custom Domains
+First, if you plan to add multiple sites with different subdomains, you may want to update your session store and add `domain: :all` so that your users remain logged in across your sites.
+
+We have also moved several settings that used to live in your config file onto the Site model. The most important is the custom_domain attribte. You will need to specify the host where you'll access the site so Storytime can find it based on the request. If your site will live at www.example.com, that's what you should enter in the custom_domain field in your site settings.
+
+## Custom Post Types
+When you upgrade, you will need to install the new Storytime migrations by running `rake storytime:install:migrations`. If you have any custom post types in your app, you need to add the following concern to those models before running `rake db:migrate`
+
+```
+include Storytime::CustomPostType
+```
+
+In version 2, we have added the concept of Blogs, which are the parent pages that Posts belong to. Instead of marking posts as included in primary feed, you can now add any post type to any blog. This logic lives in the CustomPostType concern and must be present before migrating the database so we can transfer your existing posts to a Blog.
+
+## Storytime Menu
+Storytime now has a menu that you can add inside your host app layout to access the CMS from your site. It makes it easy to manage content in context. To add the menu, you need to include the storytime styles, javascripts, and navigation partial:
+
+// in application.css
+```
+@import 'storytime/application';
+```
+
+// in application.js
+```
+//= require storytime/application
+```
+
+// in your layout file
+```
+<%= render 'storytime/application/storytime/navigation', storytime_button_classes: "dark rounded" %>
+```
+
+You can leave out the dark and rounded classes if you want a white button or do not want rounded corners.

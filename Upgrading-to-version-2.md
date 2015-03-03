@@ -7,7 +7,7 @@ First, if you plan to add multiple sites with different subdomains, you may want
 We have also moved several settings that used to live in your config file onto the Site model. The most important is the custom_domain attribte. You will need to specify the host where you'll access the site so Storytime can find it based on the request. If your site will live at www.example.com, that's what you should enter in the custom_domain field in your site settings.
 
 ## Custom Post Types
-When you upgrade, you will need to install the new Storytime migrations by running `rake storytime:install:migrations`. If you have any custom post types in your app, you need to add the following concern to those models before running `rake db:migrate`
+When you upgrade, you will need to install the new Storytime migrations by running `rake storytime:install:migrations`. If you have any custom post types in your app, you need to add the following concern to those models **before running `rake db:migrate`**
 
 ```
 include Storytime::CustomPostType

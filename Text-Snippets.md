@@ -13,3 +13,5 @@ The following example shows two snippets named "first-column-text" and "second-c
   <div class="col-md-6"><%= storytime_snippet("second-column-text") %></div>
 </div>
 ```
+
+When a storytime user who has permission to edit Snippets is logged in, the snippets will be clickable when viewing the site. Clicking on the snippet will open up the edit view for that snippet so you can easily edit content without leaving the page.

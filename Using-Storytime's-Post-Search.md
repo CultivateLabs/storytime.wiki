@@ -1,6 +1,7 @@
 You can search Storytime post types through search adapters available through Storytime. By default, Storytime.search_adapter will use the Postgres search adapter. 
 
 ```ruby
+# config/initializers/storytime.rb
 Storytime.configure do |config|
   # Search adapter to use for searching through Storytime Posts or
   # Post subclasses. Options for the search adapter include:

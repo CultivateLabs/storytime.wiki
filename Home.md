@@ -1,9 +1,21 @@
-Documentation Sections:
-* [Upgrading to Version 2.0](https://github.com/FlyoverWorks/storytime/wiki/Upgrading-to-version-2)
-* [Managing Content Through Storytime](https://github.com/FlyoverWorks/storytime/wiki/Managing-Content-Through-Storytime)
-  * [Blog Posts](https://github.com/flyoverworks/storytime/wiki/Managing-Content-through-Storytime#blog-posts)
-  * [Pages](https://github.com/flyoverworks/storytime/wiki/Managing-Content-through-Storytime#pages)
-  * [Text Snippets](https://github.com/flyoverworks/storytime/wiki/Managing-Content-through-Storytime#text-snippets)
-  * [Media](https://github.com/flyoverworks/storytime/wiki/Managing-Content-through-Storytime#media)
-  * [Users](https://github.com/flyoverworks/storytime/wiki/Managing-Content-through-Storytime#users)
-  * [Settings](https://github.com/flyoverworks/storytime/wiki/Managing-Content-through-Storytime#settings)
+# Storytime
+Storytime combines CMS, blogging, and administrative features into one convenient and easy-to-use Rails engine.
+
+## Documentation
+### Getting Started
+* Overview
+* Setup
+* [Upgrading from Version 1.X.X to Version 2.0.0](https://github.com/FlyoverWorks/storytime/wiki/Upgrading-to-version-2)
+* Using the Quick Access Menu
+* Text Snippets
+* Managing Models
+* Email Subscriptions
+
+### How-Tos
+* Using S3 for Image Uploads
+* Using Custom Post Types
+* Sending New Post Notifications
+* Using Storytime's Post Search
+
+## Resources
+* [Issues](https://github.com/FlyoverWorks/storytime/issues)

@@ -1,5 +1,6 @@
-# Storytime
-Storytime combines CMS, blogging, and administrative features into one convenient and easy-to-use Rails engine.
+![Storytime](https://flyoverworks-com.s3.amazonaws.com/uploads/storytime/media/file/125/final-st-logo-02_thumb.png)
+
+###### Storytime combines CMS, blogging, and administrative features into one convenient and easy-to-use Rails engine.
 
 ## Documentation
 ### Getting Started

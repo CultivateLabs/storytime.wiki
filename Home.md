@@ -9,7 +9,7 @@ Storytime combines CMS, blogging, and administrative features into one convenien
 * Using the Quick Access Menu
 * Text Snippets
 * Managing Models
-* Email Subscriptions
+* [Email Subscriptions](https://github.com/FlyoverWorks/storytime/wiki/Email-Subscriptions)
 
 ### How-Tos
 * [Using S3 for Image Uploads](https://github.com/FlyoverWorks/storytime/wiki/Using-S3-for-Image-Uploads)

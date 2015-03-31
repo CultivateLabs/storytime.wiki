@@ -4,7 +4,6 @@
 
 ## Documentation
 ### Getting Started
-* [Overview](https://github.com/FlyoverWorks/storytime/wiki/Overview)
 * [Setup](https://github.com/FlyoverWorks/storytime/wiki/Setup)
 * [Upgrading from Version 1.X.X to Version 2.0.0](https://github.com/FlyoverWorks/storytime/wiki/Upgrading-from-Version-1.X.X-to-Version-2.0.0)
 * [Using the Quick Access Menu](https://github.com/FlyoverWorks/storytime/wiki/Using-the-Quick-Access-Menu)

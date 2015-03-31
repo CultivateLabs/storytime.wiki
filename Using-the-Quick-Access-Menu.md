@@ -16,3 +16,4 @@ _in your layout file_
 ```erb
 <%= render 'storytime/application/storytime/navigation', storytime_button_classes: "dark rounded" %>
 ```
+If you remove the "dark" class, the button will be white. If you remove the "rounded" class, it will have square corners.

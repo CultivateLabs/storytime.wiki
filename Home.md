@@ -14,7 +14,7 @@ Storytime combines CMS, blogging, and administrative features into one convenien
 ### How-Tos
 * Using S3 for Image Uploads
 * Using Custom Post Types
-* Sending New Post Notifications
+* [Working with New Post Notifications](https://github.com/FlyoverWorks/storytime/wiki/Working-with-New-Post-Notifications)
 * Using Storytime's Post Search
 
 ## Resources

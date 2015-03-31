@@ -15,7 +15,7 @@ Storytime combines CMS, blogging, and administrative features into one convenien
 * [Using S3 for Image Uploads](https://github.com/FlyoverWorks/storytime/wiki/Using-S3-for-Image-Uploads)
 * Using Custom Post Types
 * [Working with New Post Notifications](https://github.com/FlyoverWorks/storytime/wiki/Working-with-New-Post-Notifications)
-* Using Storytime's Post Search
+* [Using Storytime's Post Search](https://github.com/FlyoverWorks/storytime/wiki/Using-Storytime%27s-Post-Search)
 
 ## Resources
 * [Issues](https://github.com/FlyoverWorks/storytime/issues)

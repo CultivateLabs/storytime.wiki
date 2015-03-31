@@ -18,16 +18,16 @@ There are two notable methods that can be used when working with post notificati
 
 This method uses ActiveJob, available in Rails 4.2+, to queue a custom job,`StorytimePostNotificationJob`, using a supported queueing backend (i.e. [Sidekiq](http://sidekiq.org/), [Risque](https://github.com/resque/resque/tree/1-x-stable)).
 
-_config/initializers/storytime.rb_
 ```ruby
+# config/initializers/storytime.rb
 config.on_publish_with_notifications = Proc.new do |post|
   wait_until = post.published_at + 1.minute
   StorytimePostNotificationJob.set(wait_until: wait_until).perform_later(post.id)
 end
 ```
 
-_app/jobs/storytime_post_notification_job.rb_
 ```ruby
+# app/jobs/storytime_post_notification_job.rb 
 class StorytimePostNotificationJob < ActiveJob::Base
   queue_as :mailers
 
@@ -41,22 +41,22 @@ end
 
 This method uses [whenever](https://github.com/javan/whenever) to setup a cron job that runs every 5 minutes and checks whether there are any new post notifications that need to be sent out.
 
-_config/initializers/storytime.rb_
 ```ruby
+# config/initializers/storytime.rb
 config.on_publish_with_notifications = Proc.new do |post|
   # Do nothing else... Having this proc block present will prevent Storytime's default behavior (inline emails).
 end
 ```
 
-_config/schedule.rb_
 ```ruby
+# config/schedule.rb
 every 5.minutes do
   runner "StorytimePosts::Subscriptions.check_posts_and_send_notifications"
 end
 ```
 
-_lib/storytime_posts/subscriptions.rb_
 ```ruby
+# lib/storytime_posts/subscriptions.rb
 module StorytimePosts
   module Subscriptions
     def self.check_posts_and_send_notifications

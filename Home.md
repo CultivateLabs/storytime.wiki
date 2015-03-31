@@ -3,7 +3,7 @@ Storytime combines CMS, blogging, and administrative features into one convenien
 
 ## Documentation
 ### Getting Started
-* Overview
+* [Overview](https://github.com/FlyoverWorks/storytime/wiki/Overview)
 * Setup
 * [Upgrading from Version 1.X.X to Version 2.0.0](https://github.com/FlyoverWorks/storytime/wiki/Upgrading-from-Version-1.X.X-to-Version-2.0.0)
 * Using the Quick Access Menu

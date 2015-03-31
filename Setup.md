@@ -1,3 +1,5 @@
+### Installation
+
 Add Storytime to your Gemfile:
 
 ```ruby
@@ -6,9 +8,13 @@ gem "storytime"
 
 Run the bundle command to install it.
 
-After you install Storytime and add it to your Gemfile, you can either setup Storytime through a [guided command line interface](#guided-setup), a speedy [automated setup](#automated-setup), or [manually](#manual-setup).
+After you install Storytime and add it to your Gemfile, you can setup Storytime through a variety of methods, including:
 
-**Note:** To use the image upload feature, Storytime requires you to have Imagemagick installed on your system.
+* [Guided Setup](#guided-setup)
+* [Automated Setup](#automated-setup)
+* [Manual Setup](#manual-setup)
+
+**Note:** To use the image upload feature, Storytime requires you to have Imagemagick installed on your system beforehand.
 
 ### Guided Setup
 
@@ -78,8 +84,26 @@ end
 
 Finally, fire up your Rails server and access the Storytime dashboard, by default located at `http://localhost:3000/storytime`.
 
-*Optional:* While not necessary, you may want to copy over the non-dashboard Storytime views to your app for customization:
+### Copying Views
+#### Non-Dashboard Views
+While not necessary, you may want to copy over Storytime's non-dashboard views to your host app for customization. The views are automagically copied over if you used the [Automated Setup](#automated-setup) step, and in the [Guided Setup](#guided-setup) you are prompted whether or not you want to copy views to your host app.
+
+To copy non-dashboard views, use the `storytime:views` generator:
 
 ```console
 $ rails generate storytime:views
+```
+
+#### Specific Views
+To copy over specific view folders, use the `-v` option followed by the view folder(s) that you want to copy. Run `rails generate storytime:views -h` to view the list of folders than can be copied.
+
+```console
+$ rails generate storytime:views -v blog_posts dashbaord pages posts
+```
+
+#### All the Views
+To copy all of the Storytime views, including those of the dashboard, run the generator with the `-v` option and all the view folders, as shown below:
+
+```console
+$ rails generate storytime:views -v application blog_posts blogs comments dashboard pages posts sites snippets subscription_mailer subscriptions
 ```

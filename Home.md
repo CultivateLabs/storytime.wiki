@@ -16,6 +16,7 @@
 * [Using Custom Post Types](https://github.com/FlyoverWorks/storytime/wiki/Using-Custom-Post-Types)
 * [Working with New Post Notifications](https://github.com/FlyoverWorks/storytime/wiki/Working-with-New-Post-Notifications)
 * [Using Storytime's Post Search](https://github.com/FlyoverWorks/storytime/wiki/Using-Storytime%27s-Post-Search)
+* [Showing Disqus Comment Counts](https://github.com/FlyoverWorks/storytime/wiki/Showing-Disqus-Comment-Counts)
 
 ## Resources
 * [Issues](https://github.com/FlyoverWorks/storytime/issues)

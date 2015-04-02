@@ -12,10 +12,12 @@ At a high level, these are the steps to upgrade to version 2.0:
 ## Multi-site
 The biggest change in version 2.0 (aside from the brand new interface) is that we now support multiple sites per Storytime installation. Because of this, there are a few gotchas to keep in mind when upgrading.
 
-## Custom Domains
+## Update site settings
 First, if you plan to add multiple sites with different subdomains, you may want to update your session store and add `domain: :all` so that your users remain logged in across your sites.
 
-We have also moved several settings that used to live in your config file onto the Site model. The most important is the custom_domain attribte. You will need to specify the host where you'll access the site so Storytime can find it based on the request. If your site will live at www.example.com, that's what you should enter in the custom_domain field in your site settings.
+We have also moved several settings that used to live in your config file onto the Site model. The most important is the custom_domain attribute. You will need to go into your Storytime dashboard, click the settings icon, and select Site Settings. Specify the host where you'll access the site so that Storytime can find it based on the request. If your site will live at www.example.com, that's what you should enter in the custom_domain field in your site settings.
+
+If you're using the email list/post notification feature, you'll also need to set the email address to send these from in your site settings.
 
 If you have trouble accessing Storytime after upgrading, you may need to go into the console and manually add the host to your site.
 

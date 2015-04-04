@@ -1,6 +1,7 @@
 # Upgrade process
 At a high level, these are the steps to upgrade to version 2.0:
 
+* Remove ```config.subscription_email_from``` and ```config.layout``` from your Storytime initializer
 * run `rake storytime:install:migrations`
 * Add `include Storytime::CustomPostType` to any custom post type models in your app
 * run `rake db:migrate`

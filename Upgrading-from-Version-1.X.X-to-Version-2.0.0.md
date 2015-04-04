@@ -2,13 +2,14 @@
 At a high level, these are the steps to upgrade to version 2.0:
 
 * Remove ```config.subscription_email_from``` and ```config.layout``` from your Storytime initializer
-* run `rake storytime:install:migrations`
+* Run `rake storytime:install:migrations`
 * Add `include Storytime::CustomPostType` to any custom post type models in your app
-* run `rake db:migrate`
-* update text snippet helper
-* move custom view templates into a folder for your site
-* set the custom domain where you will access your site
-* include the storytime navigation partial in your app's layout
+* Run `rake db:migrate`
+* Change calls to ```Storytime.snippet``` to ```storytime_snippet```
+* Change any usage of ```posts_path`` and ```posts_url``` to use a Storytime::Blog object (e.g. ```storytime.blog_path(Storytime::Blog.first)```) 
+* Move custom view templates into a folder for your site
+* Set the custom domain where you will access your site
+* Include the storytime navigation partial in your app's layout
 
 ## Multi-site
 The biggest change in version 2.0 (aside from the brand new interface) is that we now support multiple sites per Storytime installation. Because of this, there are a few gotchas to keep in mind when upgrading.

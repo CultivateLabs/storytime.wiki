@@ -1,25 +1,27 @@
 # Upgrade process
 At a high level, these are the steps to upgrade to version 2.0:
 
-* Remove ```config.subscription_email_from``` and ```config.layout``` from your Storytime initializer
+* Remove ```config.subscription_email_from``` and ```config.layout``` from your Storytime initializer (these moved to Site settings).
 * Run `rake storytime:install:migrations`
 * Add `include Storytime::CustomPostType` to any custom post type models in your app
 * Run `rake db:migrate`
 * Change calls to ```Storytime.snippet``` to ```storytime_snippet```
 * Change any usage of ```posts_path`` and ```posts_url``` to use a Storytime::Blog object (e.g. ```storytime.blog_path(Storytime::Blog.first)```) 
 * Move custom view templates into a folder for your site
-* Set the custom domain where you will access your site
-* Include the storytime navigation partial in your app's layout
+* Go to your dashboard, open settings -> Site Settings, and set your site's domain (e.g. ```www.example.com```)
+* Include the storytime navigation partial in your app's layout (optional).
 
-## Multi-site
+
+## Additional Details
 The biggest change in version 2.0 (aside from the brand new interface) is that we now support multiple sites per Storytime installation. Because of this, there are a few gotchas to keep in mind when upgrading.
 
 ## Update site settings
 First, if you plan to add multiple sites with different subdomains, you may want to update your session store and add `domain: :all` so that your users remain logged in across your sites.
 
-We have also moved several settings that used to live in your config file onto the Site model. The most important is the custom_domain attribute. You will need to go into your Storytime dashboard, click the settings icon, and select Site Settings. Specify the host where you'll access the site so that Storytime can find it based on the request. If your site will live at www.example.com, that's what you should enter in the custom_domain field in your site settings.
-
-If you're using the email list/post notification feature, you'll also need to set the email address to send these from in your site settings.
+We have also moved several settings that used to live in your config file onto the Site model. To edit/update these, go into your Storytime dashboard, click the settings icon, and select Site Settings. There you can specify:
+* The domain where your site lives (e.g. ```www.example.com).
+* The email address to send post notifications from.
+* The layout for the site to use (likely "application").
 
 If you have trouble accessing Storytime after upgrading, you may need to go into the console and manually add the host to your site.
 
@@ -34,6 +36,9 @@ include Storytime::CustomPostType
 ```
 
 In version 2, we have added the concept of Blogs, which are the parent pages that Posts belong to. Instead of marking posts as included in primary feed, you can now add any post type to any blog. This logic lives in the CustomPostType concern and must be present before migrating the database so we can transfer your existing posts to a Blog.
+
+## Posts URL/path Helper
+In version 2, a site can have one or more blogs. To facilitate this, we added a ```Storytime::Blog``` model, which acts as the post index for a blog. Because of this, there is no longer a single ```posts_url```. Instead, you'll need to point links to a particular blog page (e.g. ```blog_url(Storytime::Blog.first```).
 
 ## Custom Templates
 You can still override templates for pages and posts. However, you will need to place those templates in a folder corresponding to your site's title (parameterized, so FlyoverWorks Homepage becomes flyoverworks-homepage) in your views/storytime directory.

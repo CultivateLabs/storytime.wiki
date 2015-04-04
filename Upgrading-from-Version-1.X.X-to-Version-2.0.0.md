@@ -9,9 +9,9 @@ At a high level, these are the steps to upgrade to version 2.0:
 * Change any usage of ```posts_path``` and ```posts_url``` to use a Storytime::Blog object (e.g. ```storytime.blog_path(Storytime::Blog.first)```) 
 * Move custom view templates into a folder for your site
 * Go to your dashboard, open settings -> Site Settings, and set:
-* * The domain where your site lives (e.g. ```www.example.com).
-* * The email address to send post notifications from.
-* * The layout for the site to use (likely "application").
+  * The domain where your site lives (e.g. ```www.example.com).
+  * The email address to send post notifications from.
+  * The layout for the site to use (likely "application").
 * Include the storytime navigation partial in your app's layout (optional).
 
 

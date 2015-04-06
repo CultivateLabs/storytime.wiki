@@ -47,6 +47,8 @@ In version 2, a site can have one or more blogs. To facilitate this, we added a 
 ## Custom View Templates
 You can still override templates for pages and posts. However, you will need to place those templates in a folder corresponding to your site's parameterized title. For example, if your site's name is FlyoverWorks Home, you need to place views in your host app at ```app/views/storytime/flyoverworks-home/```.
 
+If you overrode any templates in ```app/views/storytime/posts```, you will also need to update the path/names, due to the switch to allowing multiple blogs per site. If you overrode ```app/views/storytime/posts/index.html.erb```, it should now be ```app/views/storytime/blogs/blog-page-slug.html.erb```, where blog-page-slug is the slug setting for the blog you're overriding.
+
 ## Storytime Menu
 Storytime now has a menu that you can add inside your host app layout to access the CMS from your site. It makes it easy to manage content in context. To add the menu, you need to include the storytime styles, javascripts, and navigation partial:
 

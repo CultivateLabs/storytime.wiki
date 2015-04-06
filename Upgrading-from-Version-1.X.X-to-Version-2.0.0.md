@@ -7,8 +7,8 @@ At a high level, these are the steps to upgrade to version 2.0:
 * Run `rake db:migrate`
 * Change calls to ```Storytime.snippet``` to ```storytime_snippet```
 * Change any usage of ```posts_path``` and ```posts_url``` to use a Storytime::Blog object (e.g. ```storytime.blog_path(Storytime::Blog.first)```) 
-* Change any references to ```user.storytime_role``` to ```user.storytime_role_in_current_site```
-* Move custom view templates into a folder for your site
+* Change any references to ```user.storytime_role``` to ```user.storytime_role_in_site(current_storytime_site)```
+* Move custom view templates into a folder for your site. Details [here](https://github.com/FlyoverWorks/storytime/wiki/Upgrading-from-Version-1.X.X-to-Version-2.0.0#custom-view-templates).
 * Go to your dashboard, open settings -> Site Settings, and set:
   * The domain where your site lives (e.g. ```www.example.com).
   * The email address to send post notifications from.
@@ -44,8 +44,8 @@ In version 2, we have added the concept of Blogs, which are the parent pages tha
 ## Posts URL/path Helper
 In version 2, a site can have one or more blogs. To facilitate this, we added a ```Storytime::Blog``` model, which acts as the post index for a blog. Because of this, there is no longer a single ```posts_url```. Instead, you'll need to point links to a particular blog page (e.g. ```blog_url(Storytime::Blog.first```).
 
-## Custom Templates
-You can still override templates for pages and posts. However, you will need to place those templates in a folder corresponding to your site's title (parameterized, so FlyoverWorks Homepage becomes flyoverworks-homepage) in your views/storytime directory.
+## Custom View Templates
+You can still override templates for pages and posts. However, you will need to place those templates in a folder corresponding to your site's parameterized title. For example, if your site's name is FlyoverWorks Home, you need to place views in your host app at ```app/views/storytime/flyoverworks-home/```.
 
 ## Storytime Menu
 Storytime now has a menu that you can add inside your host app layout to access the CMS from your site. It makes it easy to manage content in context. To add the menu, you need to include the storytime styles, javascripts, and navigation partial:

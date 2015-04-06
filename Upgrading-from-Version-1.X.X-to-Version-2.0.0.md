@@ -3,7 +3,9 @@ At a high level, these are the steps to upgrade to version 2.0:
 
 * Remove ```config.subscription_email_from``` and ```config.layout``` from your Storytime initializer (these moved to Site settings).
 * Run `rake storytime:install:migrations`
-* Add `include Storytime::CustomPostType` to any custom post type models in your app
+* If you have custom post types:
+  * Add `include Storytime::CustomPostType` to the custom post model
+  * Make sure the superclass is either ```Storytime::BlogPost``` or ```Storytime::Page``` -- NOT ```Storytime::Post```
 * Run `rake db:migrate`
 * Change calls to ```Storytime.snippet``` to ```storytime_snippet```
 * Change any usage of ```posts_path``` and ```posts_url``` to use a Storytime::Blog object (e.g. ```storytime.blog_path(Storytime::Blog.first)```) 

@@ -4,11 +4,11 @@ At a high level, these are the steps to upgrade to version 2.0:
 * Bump the Storytime version in your gemfile to 2.0 and run ```bundle install```
 * Remove ```config.subscription_email_from``` and ```config.layout``` from your Storytime initializer (these moved to Site settings).
 * If you have custom post types, make sure the superclass is either ```Storytime::BlogPost``` or ```Storytime::Page``` -- NOT ```Storytime::Post```
+* Run `rake storytime:install:migrations`
+* Run `rake db:migrate`
 * Change any calls to ```Storytime.snippet``` to ```storytime_snippet```
 * Change any usage of ```posts_path``` and ```posts_url``` to use a Storytime::Blog object (e.g. ```storytime.blog_path(Storytime::Blog.first)```). Details [here] (https://github.com/FlyoverWorks/storytime/wiki/Upgrading-from-Version-1.X.X-to-Version-2.0.0#blogs)
 * Change any references to ```user.storytime_role``` to ```user.storytime_role_in_site(current_storytime_site)```
-* Run `rake storytime:install:migrations`
-* Run `rake db:migrate`
 * Move custom view templates into a folder for your site. Details [here](https://github.com/FlyoverWorks/storytime/wiki/Upgrading-from-Version-1.X.X-to-Version-2.0.0#custom-view-templates).
 * Go to your dashboard, click the settings gear -> Site Settings, and set:
   * The domain where your site lives (e.g. ```www.example.com```).

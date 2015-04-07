@@ -5,15 +5,16 @@ At a high level, these are the steps to upgrade to version 2.0:
 * Remove ```config.subscription_email_from``` and ```config.layout``` from your Storytime initializer (these moved to Site settings).
 * If you have custom post types, make sure the superclass is either ```Storytime::BlogPost``` or ```Storytime::Page``` -- NOT ```Storytime::Post```
 * Change any calls to ```Storytime.snippet``` to ```storytime_snippet```
-* Run `rake storytime:install:migrations`
-* Run `rake db:migrate`
 * Change any usage of ```posts_path``` and ```posts_url``` to use a Storytime::Blog object (e.g. ```storytime.blog_path(Storytime::Blog.first)```). Details [here] (https://github.com/FlyoverWorks/storytime/wiki/Upgrading-from-Version-1.X.X-to-Version-2.0.0#blogs)
 * Change any references to ```user.storytime_role``` to ```user.storytime_role_in_site(current_storytime_site)```
+* Run `rake storytime:install:migrations`
+* Run `rake db:migrate`
 * Move custom view templates into a folder for your site. Details [here](https://github.com/FlyoverWorks/storytime/wiki/Upgrading-from-Version-1.X.X-to-Version-2.0.0#custom-view-templates).
 * Go to your dashboard, click the settings gear -> Site Settings, and set:
   * The domain where your site lives (e.g. ```www.example.com```).
   * The email address to send post notifications from.
   * The layout for the site to use (likely "application").
+* Go to your dashboard, click "Blog", click the settings gear in the *far right*, and click "Blog Settings". Make sure the slug is right for where you want your blog to live.
 * (Optional) Include the storytime navigation partial in your app's layout. Details [here](https://github.com/FlyoverWorks/storytime/wiki/Upgrading-from-Version-1.X.X-to-Version-2.0.0#storytime-menu)
 
 

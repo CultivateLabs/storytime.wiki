@@ -14,7 +14,7 @@ At a high level, these are the steps to upgrade to version 2.0:
   * The domain where your site lives (e.g. ```www.example.com```).
   * The email address to send post notifications from.
   * The layout for the site to use (likely "application").
-* Go to your dashboard, click "Blog", click the settings gear in the *far right*, and click "Blog Settings". Make sure the slug is right for where you want your blog to live.
+* Go to your dashboard, click "Blog", click the settings gear in the **far right**, and click "Blog Settings". Make sure the slug is right for where you want your blog to live.
 * (Optional) Include the storytime navigation partial in your app's layout. Details [here](https://github.com/FlyoverWorks/storytime/wiki/Upgrading-from-Version-1.X.X-to-Version-2.0.0#storytime-menu)
 
 

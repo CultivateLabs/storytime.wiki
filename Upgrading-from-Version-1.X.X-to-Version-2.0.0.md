@@ -1,21 +1,20 @@
 # Upgrade process
 At a high level, these are the steps to upgrade to version 2.0:
 
+* Bump the Storytime version in your gemfile to 2.0 and run ```bundle install```
 * Remove ```config.subscription_email_from``` and ```config.layout``` from your Storytime initializer (these moved to Site settings).
+* If you have custom post types, make sure the superclass is either ```Storytime::BlogPost``` or ```Storytime::Page``` -- NOT ```Storytime::Post```
+* Change any calls to ```Storytime.snippet``` to ```storytime_snippet```
 * Run `rake storytime:install:migrations`
-* If you have custom post types:
-  * Add `include Storytime::CustomPostType` to the custom post model
-  * Make sure the superclass is either ```Storytime::BlogPost``` or ```Storytime::Page``` -- NOT ```Storytime::Post```
 * Run `rake db:migrate`
-* Change calls to ```Storytime.snippet``` to ```storytime_snippet```
-* Change any usage of ```posts_path``` and ```posts_url``` to use a Storytime::Blog object (e.g. ```storytime.blog_path(Storytime::Blog.first)```) 
+* Change any usage of ```posts_path``` and ```posts_url``` to use a Storytime::Blog object (e.g. ```storytime.blog_path(Storytime::Blog.first)```). Details [here] (https://github.com/FlyoverWorks/storytime/wiki/Upgrading-from-Version-1.X.X-to-Version-2.0.0#blogs)
 * Change any references to ```user.storytime_role``` to ```user.storytime_role_in_site(current_storytime_site)```
 * Move custom view templates into a folder for your site. Details [here](https://github.com/FlyoverWorks/storytime/wiki/Upgrading-from-Version-1.X.X-to-Version-2.0.0#custom-view-templates).
-* Go to your dashboard, open settings -> Site Settings, and set:
-  * The domain where your site lives (e.g. ```www.example.com).
+* Go to your dashboard, click the settings gear -> Site Settings, and set:
+  * The domain where your site lives (e.g. ```www.example.com```).
   * The email address to send post notifications from.
   * The layout for the site to use (likely "application").
-* Include the storytime navigation partial in your app's layout (optional).
+* (Optional) Include the storytime navigation partial in your app's layout. Details [here](https://github.com/FlyoverWorks/storytime/wiki/Upgrading-from-Version-1.X.X-to-Version-2.0.0#storytime-menu)
 
 
 ## Additional Details
@@ -31,20 +30,10 @@ We have also moved several settings that used to live in your config file onto t
 
 If you have trouble accessing Storytime after upgrading, you may need to go into the console and manually add the host to your site.
 
-## Text snippets
-The helper method to render a text snippet has changed from `Storytime.snippet("snippet_name")` to `storytime_snippet("snippet_name")`. Please update this in your views.
+## Blogs
+In version 2, a site can have multiple blogs. To facilitate this, we added a ```Storytime::Blog``` model. Instead of marking post types as included in primary feed, you can now add any post type to any blog.
 
-## Custom Post Types
-When you upgrade, you will need to install the new Storytime migrations by running `rake storytime:install:migrations`. If you have any custom post types in your app, you need to add the following concern to those models **before running `rake db:migrate`**
-
-```
-include Storytime::CustomPostType
-```
-
-In version 2, we have added the concept of Blogs, which are the parent pages that Posts belong to. Instead of marking posts as included in primary feed, you can now add any post type to any blog. This logic lives in the CustomPostType concern and must be present before migrating the database so we can transfer your existing posts to a Blog.
-
-## Posts URL/path Helper
-In version 2, a site can have one or more blogs. To facilitate this, we added a ```Storytime::Blog``` model, which acts as the post index for a blog. Because of this, there is no longer a single ```posts_url```. Instead, you'll need to point links to a particular blog page (e.g. ```blog_url(Storytime::Blog.first```).
+Due to this, there is no longer any overall ```post#index``` action and ```blog#show``` serves as the list page for any posts belonging to that blog. Therefore, ```posts_url``` will no longer work and you'll need to point links to a particular blog page (e.g. ```blog_url(Storytime::Blog.first)```).
 
 ## Custom View Templates
 You can still override templates for pages and posts. However, you will need to place those templates in a folder corresponding to your site's parameterized title. For example, if your site's name is FlyoverWorks Home, you need to place views in your host app at ```app/views/storytime/flyoverworks-home/```.

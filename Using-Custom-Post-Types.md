@@ -1,9 +1,8 @@
-Storytime supports custom post types (post types other than Storytime::BlogPost) and takes the opinion that these are a concern of the host app. To add a custom post type, define a new model in your host app that inherits from Storytime's Post class and add `include Storytime::CustomPostType`.
+Storytime supports custom post types (post types other than Storytime::BlogPost) and takes the opinion that these are a concern of the host app. To add a custom post type, define a new model in your host app that inherits from ```Storytime::BlogPost``` or ```Storytime::Page```.
 
 ```ruby
 # app/models/video_post.rb
-class VideoPost < Storytime::Post
-  include Storytime::CustomPostType
+class VideoPost < Storytime::BlogPost
 end
 ```
 
@@ -19,15 +18,13 @@ end
 ### Overriding Post Type Options
 
 #### show_comments?
-`show_comments?` determines whether comments will be shown on the post. By default, `show_comments?` is set to `true`.
+`show_comments?` determines whether comments will be shown on the post. By default, `show_comments?` is set to `true` for BlogPosts and false for Pages.
 
 ```ruby
 # app/models/video_post.rb
-class VideoPost < Storytime::Post
-  include Storytime::CustomPostType
-
+class VideoPost < Storytime::BlogPost
   def show_comments?
-    true
+    false
   end
 end
 ```

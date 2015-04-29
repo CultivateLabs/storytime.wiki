@@ -1,4 +1,4 @@
-You an include the quick access menu to give users immediate access to the Storytime dashboard from anywhere on your site. The collapsed menu appears as a button in the top left corner of your site, and only appears to Storytime users that are logged in.
+You can include the quick access menu to give users immediate access to the Storytime dashboard from anywhere on your site. The collapsed menu appears as a button in the top left corner of your site, and only appears to Storytime users that are logged in.
 
 To do so, add the following:
 

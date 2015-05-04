@@ -19,7 +19,7 @@ config.post_sanitizer = Proc.new do |draft_content|
   else
     white_list_sanitizer = Rails::Html::WhiteListSanitizer.new
     tags = Loofah::HTML5::WhiteList::ALLOWED_ELEMENTS_WITH_LIBXML2
-    attribtues = Loofah::HTML5::WhiteList::ALLOWED_ATTRIBUTES
+    attributes = Loofah::HTML5::WhiteList::ALLOWED_ATTRIBUTES
   end
 
   # Add any additional tags or attributes to tags/attributes Sets here.

@@ -2,7 +2,7 @@ When a post is saved, `Storytime.post_sanitizer` is called to handle any content
 
 ### Overriding Storytime.post_sanitizer
 
-`Storytime.post_sanitizer` can be overridden by simply editing the config.post_sanitizer assignment in `config/initializers/storytime.rb`.
+`Storytime.post_sanitizer` can be overridden by simply editing the `config.post_sanitizer` assignment in `config/initializers/storytime.rb`.
 
 #### Adding Tags and/or Attributes to Sanitizer Whitelist
 

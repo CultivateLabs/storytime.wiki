@@ -10,6 +10,7 @@
 * [Text Snippets](https://github.com/FlyoverWorks/storytime/wiki/Text-Snippets)
 * [Admin of Rails Models](https://github.com/FlyoverWorks/storytime/wiki/Admin-of-Rails-Models)
 * [Email Subscriptions](https://github.com/FlyoverWorks/storytime/wiki/Email-Subscriptions)
+* [HTML Sanitization](https://github.com/FlyoverWorks/storytime/wiki/HTML-Sanitization)
 
 ### How-Tos
 * [Using S3 for Image Uploads](https://github.com/FlyoverWorks/storytime/wiki/Using-S3-for-Image-Uploads)

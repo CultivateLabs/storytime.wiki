@@ -31,9 +31,9 @@ end
 
 ### Custom Fields
 
-You can also add fields to the post form for your custom type. First, since your custom post model inherits from Storytime::BlogPost or Storytime::Page, you'll need to create a migration to add the custom fields to the storytime_posts table in your database. Then, In the host app, add a partial for your fields: `app/views/storytime/dashboard/posts/_your_post_type_fields.html.erb`, where `your_post_type` is the underscored version of your custom post type class (the example class above would be `_video_post_fields.html.erb`). This partial will be included in the form and passed a form builder variable named `f`.
+You can also add fields to the post form for your custom type. First, since your custom post model inherits from `Storytime::BlogPost` or `Storytime::Page`, you'll need to create a migration to add the custom fields to the `storytime_posts` table in your database. Then, In the host app, add a partial for your fields: `app/views/storytime/dashboard/posts/_your_post_type_fields.html.erb`, where `your_post_type` is the underscored version of your custom post type class (the example class above would be `_video_post_fields.html.erb`). This partial will be included in the form and passed a form builder variable named `f`.
 
-For example, if we had created a migration in the host app to add `featured_media_caption` and `featured_media_ids` fields to the storytime_posts table, we could do the following:
+For example, if we had created a migration in the host app to add `featured_media_caption` and `featured_media_ids` fields to the `storytime_posts` table, we could do the following:
 
 ```erb
 <%# app/views/storytime/dashboard/posts/_video_post_fields.html.erb %>

@@ -98,12 +98,12 @@ $ rails generate storytime:views
 To copy over specific view folders, use the `-v` option followed by the view folder(s) that you want to copy. Run `rails generate storytime:views -h` to view the list of folders than can be copied.
 
 ```console
-$ rails generate storytime:views -v blog_posts dashboard pages posts
+$ rails generate storytime:views -v dashboard pages posts
 ```
 
 #### All the Views
 To copy all of the Storytime views, including those of the dashboard, run the generator with the `-v` option and all the view folders, as shown below:
 
 ```console
-$ rails generate storytime:views -v application blog_posts blogs comments dashboard pages posts sites snippets subscription_mailer subscriptions
+$ rails generate storytime:views -v application blogs comments dashboard pages posts sites snippets subscription_mailer subscriptions
 ```
